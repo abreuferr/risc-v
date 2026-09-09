@@ -56,3 +56,39 @@ git clone https://github.com/netbirdio/netbird.git
 cd netbird
 go build -o netbird ./client
 ```
+
+# Instalar e conectar (SSO)
+
+Instalar como serviço systemd e iniciar:
+
+```bash
+sudo ./netbird service install
+sudo ./netbird service start
+```
+
+Conectar via login SSO interativo (mostra uma URL de ativação — abrir num
+navegador e autorizar):
+
+```bash
+./netbird up
+```
+
+Se a autorização não completar a tempo (código expira), matar o processo
+e rodar `./netbird up` de novo para gerar uma URL nova.
+
+# Status (2026-09-09)
+
+NetBird rodando como serviço systemd na VM `debian13-riscv64`, conectado
+via SSO ao NetBird Cloud. Peer visível no dashboard, IP mesh
+`100.106.222.46/10`, interface WireGuard tipo `Kernel`, Management/Signal
+conectados, 4/4 relays disponíveis. Etapa intermediária (VM) concluída —
+falta portar para a Milk-V Duo S real.
+
+```
+$ netbird status
+OS: linux/riscv64
+Management: Connected
+Signal: Connected
+NetBird IP: 100.106.222.46/10
+Interface type: Kernel
+```
